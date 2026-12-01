@@ -60,6 +60,7 @@ export const getInventoryProductInfo = (row) => {
     null;
 
   const baseTitle = row.product?.name || row.name || "Unknown Product";
+  const brandName = row.product?.brand?.name || row.brand?.name || row.brandName || null;
   const title = baseTitle;
 
   const baseRawWeight =
@@ -118,6 +119,7 @@ export const getInventoryProductInfo = (row) => {
     image,
     title,
     baseTitle,
+    brandName,
     baseWeight,
     variantTitle,
     variantWeight,
@@ -198,6 +200,14 @@ const InventoryTable = ({ params, setParams, onOpenSync, setTotal }) => {
                       </span>
                     )}
                   </div>
+                  {info.brandName && (
+                    <span
+                      className="text-xs text-muted-foreground font-medium truncate"
+                      title={`Brand: ${info.brandName}`}
+                    >
+                      {info.brandName}
+                    </span>
+                  )}
                   <div className="flex items-center gap-1.5 text-xs flex-wrap">
                     <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25 px-1.5 py-0.5 text-[11px] font-semibold">
                       Variant
@@ -242,6 +252,14 @@ const InventoryTable = ({ params, setParams, onOpenSync, setTotal }) => {
                       </span>
                     )}
                   </div>
+                  {info.brandName && (
+                    <span
+                      className="text-xs text-muted-foreground font-medium truncate"
+                      title={`Brand: ${info.brandName}`}
+                    >
+                      {info.brandName}
+                    </span>
+                  )}
                   <div className="flex items-center gap-1.5 text-xs flex-wrap">
                     <span className="inline-flex items-center rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/25 px-1.5 py-0.5 text-[11px] font-medium">
                       Base Product
